@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Justo Heritier — Coach Fitness &amp; Classic Physique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c96a;
+      --gold-dim: rgba(201,168,76,0.15);
+      --bg: #080808;
+      --bg2: #111111;
+      --bg3: #181818;
+      --border: rgba(255,255,255,0.07);
+      --text: #f0f0f0;
+      --muted: #888;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ──────────────────────────── NOISE OVERLAY ──── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: .4;
+    }
+
+    /* ──────────────────────────── NAV ──── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: #000 !important;
+      padding: 8px 20px !important;
+      border-radius: 4px;
+      font-weight: 600 !important;
+      transition: background .2s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-light) !important; color: #000 !important; }
+
+    /* ──────────────────────────── HERO ──── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 120px 40px 80px;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 7vw, 96px);
+      line-height: .95;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .hero-text h1 span {
+      display: block;
+      color: var(--gold);
+    }
+
+    .hero-text .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 24px 0 40px;
+      max-width: 420px;
+      line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 1px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    .stat-divider {
+      width: 1px;
+      background: var(--border);
+      height: 40px;
+      align-self: center;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all .2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 4px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: all .2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* ──────────────────────────── INSTAGRAM CARD ──── */
+    .instagram-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      flex-shrink: 0;
+    }
+
+    .profile-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--bg2);
+    }
+
+    .card-handle {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--white);
+    }
+
+    .card-bio {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .ig-logo {
+      margin-left: auto;
+      opacity: .5;
+    }
+
+    .card-stats {
+      display: flex;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      gap: 0;
+    }
+
+    .card-stat {
+      flex: 1;
+      text-align: center;
+    }
+
+    .card-stat-num {
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--white);
+      display: block;
+    }
+
+    .card-stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .card-stat + .card-stat {
+      border-left: 1px solid var(--border);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .card-grid img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+      transition: opacity .2s;
+    }
+
+    .card-grid img:hover { opacity: .85; cursor: pointer; }
+
+    .card-footer {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-footer a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ──────────────────────────── BADGE ──── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+    }
+
+    /* ──────────────────────────── SECTION ──── */
+    section {
+      padding: 100px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 5vw, 64px);
+      letter-spacing: 2px;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 540px;
+      line-height: 1.8;
+    }
+
+    .section-header {
+      margin-bottom: 60px;
+    }
+
+    /* ──────────────────────────── ABOUT ──── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img-wrap img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .about-img-accent {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 120px;
+      height: 120px;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      z-index: -1;
+    }
+
+    .about-tag {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: rgba(8,8,8,0.9);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      padding: 12px 18px;
+      border-radius: 10px;
+    }
+
+    .about-tag .tag-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .about-tag .tag-text {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .about-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 32px 0;
+    }
+
+    .pill {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 100px;
+    }
+
+    /* ──────────────────────────── SERVICES ──── */
+    #servicios {
+      background: var(--bg2);
+      max-width: 100%;
+      padding: 100px 0;
+    }
+
+    #servicios > * {
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s, border-color .25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201,168,76,0.35);
+    }
+
+    .service-card.featured {
+      border-color: var(--gold);
+    }
+
+    .service-card.featured::before {
+      content: 'MÁS POPULAR';
+      position: absolute;
+      top: 0; right: 0;
+      background: var(--gold);
+      color: #000;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 5px 14px;
+      border-bottom-left-radius: 8px;
+    }
+
+    .service-icon {
+      font-size: 36px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .service-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .service-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px;
+      letter-spacing: 1px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .service-price span {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+
+    .service-features {
+      list-style: none;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-features li {
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .service-features li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .service-cta {
+      display: block;
+      text-align: center;
+      margin-top: 32px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all .2s;
+    }
+
+    .service-cta:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .service-card.featured .service-cta {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .service-card.featured .service-cta:hover {
+      background: var(--gold-light);
+    }
+
+    /* ──────────────────────────── GALLERY ──── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-item .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .3s;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      background: rgba(0,0,0,0.5);
+    }
+
+    .gallery-ig-icon {
+      color: white;
+      font-size: 28px;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .gallery-item:hover .gallery-ig-icon {
+      opacity: 1;
+    }
+
+    .gallery-footer {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    /* ──────────────────────────── COMPETENCIAS ──── */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .comp-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color .25s, transform .25s;
+    }
+
+    .comp-card:hover {
+      border-color: rgba(201,168,76,0.35);
+      transform: translateY(-4px);
+    }
+
+    .comp-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 56px;
+      color: var(--gold);
+      opacity: .25;
+      line-height: 1;
+    }
+
+    .comp-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    .comp-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ──────────────────────────── CTA ──── */
+    .cta-section {
+      text-align: center;
+      padding: 120px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-section .section-title {
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+
+    .cta-section .section-sub {
+      max-width: 500px;
+      margin: 0 auto 48px;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ──────────────────────────── FOOTER ──── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-social a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    .footer-social a:hover { color: var(--gold); }
+
+    /* ──────────────────────────── FLOATING ──── */
+    .float-ig {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366);
+      color: #fff;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(220,39,67,0.4);
+      z-index: 50;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .float-ig:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(220,39,67,0.6);
+    }
+
+    /* ──────────────────────────── DIVIDER ──── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 40px;
+    }
+
+    /* ──────────────────────────── RESPONSIVE ──── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero-inner, .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero { padding: 100px 20px 60px; }
+      .hero-text h1 { font-size: 64px; }
+      .instagram-card { max-width: 420px; margin: 0 auto; }
+      section { padding: 80px 20px; }
+      .comp-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+      .services-grid { padding: 0 20px; }
+    }
+
+    @media (max-width: 500px) {
+      .hero-stats { gap: 16px; }
+      .gallery-grid { gap: 2px; }
+      .hero-btns { flex-direction: column; }
+      .btn-primary, .btn-secondary { justify-content: center; }
+    }
+
+    /* ──────────────────────────── ANIMATIONS ──── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-text, .instagram-card {
+      animation: fadeUp .7s ease both;
+    }
+
+    .instagram-card { animation-delay: .15s; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">JUSTO HERITIER</a>
+  <ul class="nav-links">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#competencias">Competencias</a></li>
+    <li><a href="https://www.instagram.com/justitofitt/" target="_blank" class="nav-cta">Contactar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+
+    <div class="hero-text">
+      <div class="eyebrow">Coach fitness &amp; Classic Physique</div>
+      <h1>JUSTO<span>HERITIER</span></h1>
+      <p class="subtitle">Entrenamiento personal, nutrición y preparación para competencias. Online y presencial.</p>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">4841</span>
+          <span class="stat-label">Seguidores</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">191</span>
+          <span class="stat-label">Publicaciones</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Dedicación</span>
+        </div>
+      </div>
+
+      <div class="hero-btns">
+        <a href="#servicios" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Ver servicios
+        </a>
+        <a href="https://www.instagram.com/justitofitt/" target="_blank" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM CARD -->
+    <div class="instagram-card">
+      <div class="card-header">
+        <div class="profile-ring">
+          <img src="assets/profile-pic.jpg" alt="Justo Heritier" onerror="this.src='https://ui-avatars.com/api/?name=JH&background=c9a84c&color=000&size=120'">
+        </div>
+        <div>
+          <div class="card-handle">justitofitt</div>
+          <div class="card-bio">Coach online y presencial</div>
+        </div>
+        <div class="ig-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="white" stroke-width="1.5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="white" stroke-width="1.5"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card-stats">
+        <div class="card-stat">
+          <span class="card-stat-num">191</span>
+          <span class="card-stat-label">Publicaciones</span>
+        </div>
+        <div class="card-stat">
+          <span class="card-stat-num">4.841</span>
+          <span class="card-stat-label">Seguidores</span>
+        </div>
+        <div class="card-stat">
+          <span class="card-stat-num">975</span>
+          <span class="card-stat-label">Seguidos</span>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <img src="assets/post-2.jpg" alt="Post Instagram" onerror="this.style.background='#1a1a1a'">
+        <img src="assets/post-3.jpg" alt="Post Instagram" onerror="this.style.background='#1a1a1a'">
+        <img src="assets/post-4.jpg" alt="Post Instagram" onerror="this.style.background='#1a1a1a'">
+        <img src="assets/post-5.jpg" alt="Post Instagram" onerror="this.style.background='#1a1a1a'">
+        <img src="assets/post-6.jpg" alt="Post Instagram" onerror="this.style.background='#1a1a1a'">
+        <img src="assets/post-7.jpg" alt="Post Instagram" onerror="this.style.background='#1a1a1a'">
+      </div>
+
+      <div class="card-footer">
+        <a href="https://www.instagram.com/justitofitt/" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Ver perfil completo en Instagram
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <div class="about-grid">
+
+    <div class="about-img-wrap">
+      <img src="assets/post-2.jpg" alt="Justo Heritier - Classic Physique" onerror="this.src='assets/post-2.jpg'">
+      <div class="about-img-accent"></div>
+      <div class="about-tag">
+        <div class="tag-num">Classic</div>
+        <div class="tag-text">Physique Competitor</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Sobre mí</div>
+      <h2 class="section-title">COACH QUE<br>VIVE LO QUE<br>ENSEÑA</h2>
+      <p class="section-sub">
+        Soy Justo Heritier, coach de fitness online y presencial. Me especializo en entrenamiento de fuerza, nutrición y preparación para competencias de Classic Physique. Compito activamente y aplico en mí mismo todo lo que enseño a mis alumnos.
+      </p>
+
+      <div class="about-pills">
+        <span class="pill">Classic Physique</span>
+        <span class="pill">Culturismo</span>
+        <span class="pill">Nutrición deportiva</span>
+        <span class="pill">Posing</span>
+        <span class="pill">Coaching de hábitos</span>
+        <span class="pill">Prep competencia</span>
+      </div>
+
+      <p class="section-sub">
+        Preparo atletas para el escenario y acompaño a personas que quieren transformar su cuerpo y su estilo de vida, desde principiantes hasta competidores avanzados.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SERVICIOS -->
+<section id="servicios" style="max-width:100%; padding:100px 0;">
+  <div style="max-width:1200px; margin:0 auto; padding:0 40px 60px;">
+    <div class="section-label">Servicios</div>
+    <h2 class="section-title">¿QUÉ PUEDO<br>HACER POR VOS?</h2>
+    <p class="section-sub">Programas personalizados para cada objetivo. Desde bajar de peso hasta subir al escenario.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <span class="service-icon">💪</span>
+      <div class="service-name">Plan Online</div>
+      <p class="service-desc">Rutina y nutrición personalizada. Seguimiento semanal por WhatsApp y ajustes continuos según tu progreso.</p>
+      <div class="service-price">Desde <span>/ mes</span></div>
+      <ul class="service-features">
+        <li>Rutina de entrenamiento personalizada</li>
+        <li>Plan de alimentación</li>
+        <li>Check-in semanal</li>
+        <li>Soporte por WhatsApp</li>
+      </ul>
+      <a href="https://www.instagram.com/justitofitt/" target="_blank" class="service-cta">Consultar precio</a>
+    </div>
+
+    <div class="service-card featured">
+      <span class="service-icon">🏆</span>
+      <div class="service-name">Prep Competencia</div>
+      <p class="service-desc">Preparación completa para subir al escenario en Classic Physique o Culturismo. Entrenamiento, dieta, peak week y posing.</p>
+      <div class="service-price">Plan <span>personalizado</span></div>
+      <ul class="service-features">
+        <li>Planificación completa de la prep</li>
+        <li>Dieta de definición avanzada</li>
+        <li>Clases de posing</li>
+        <li>Estrategia de peak week</li>
+        <li>Acompañamiento en día de competencia</li>
+      </ul>
+      <a href="https://www.instagram.com/justitofitt/" target="_blank" class="service-cta">Quiero competir</a>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🥩</span>
+      <div class="service-name">Nutrición Deportiva</div>
+      <p class="service-desc">Plan nutricional adaptado a tu objetivo: volumen, definición, mantenimiento o prep. Sin pasar hambre.</p>
+      <div class="service-price">Desde <span>/ mes</span></div>
+      <ul class="service-features">
+        <li>Plan de macros personalizado</li>
+        <li>Guía de alimentos</li>
+        <li>Ajuste quincenal</li>
+        <li>Seguimiento de progreso</li>
+      </ul>
+      <a href="https://www.instagram.com/justitofitt/" target="_blank" class="service-cta">Consultar precio</a>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🎯</span>
+      <div class="service-name">Coaching de Hábitos</div>
+      <p class="service-desc">Más allá del gym. Trabajamos sueño, estrés, adherencia y mentalidad para que el cambio sea para siempre.</p>
+      <div class="service-price">Incluido <span>en plans</span></div>
+      <ul class="service-features">
+        <li>Gestión del estrés y descanso</li>
+        <li>Mentalidad y consistencia</li>
+        <li>Hábitos sostenibles</li>
+        <li>Accountability semanal</li>
+      </ul>
+      <a href="https://www.instagram.com/justitofitt/" target="_blank" class="service-cta">Más info</a>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="section-header">
+    <div class="section-label">Galería</div>
+    <h2 class="section-title">MI CONTENIDO<br>EN INSTAGRAM</h2>
+    <p class="section-sub">Entrenamiento real, resultados reales. Seguime para ver el proceso día a día.</p>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="assets/post-2.jpg" alt="Post 1">
+      <div class="gallery-overlay"><span class="gallery-ig-icon">📷</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post-3.jpg" alt="Post 2">
+      <div class="gallery-overlay"><span class="gallery-ig-icon">📷</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post-4.jpg" alt="Post 3">
+      <div class="gallery-overlay"><span class="gallery-ig-icon">📷</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post-5.jpg" alt="Post 4">
+      <div class="gallery-overlay"><span class="gallery-ig-icon">📷</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post-6.jpg" alt="Post 5">
+      <div class="gallery-overlay"><span class="gallery-ig-icon">📷</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post-7.jpg" alt="Post 6">
+      <div class="gallery-overlay"><span class="gallery-ig-icon">📷</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post-8.jpg" alt="Post 7">
+      <div class="gallery-overlay"><span class="gallery-ig-icon">📷</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post-9.jpg" alt="Post 8">
+      <div class="gallery-overlay"><span class="gallery-ig-icon">📷</span></div>
+    </div>
+    <div class="gallery-item" style="background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366); display:flex; align-items:center; justify-content:center; text-decoration:none; aspect-ratio:1;">
+      <a href="https://www.instagram.com/justitofitt/" target="_blank" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        <span style="color:white;font-size:13px;font-weight:700;letter-spacing:1px;">VER MÁS</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="gallery-footer">
+    <a href="https://www.instagram.com/justitofitt/" target="_blank" class="btn-secondary">
+      Ver todo en Instagram @justitofitt
+    </a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- COMPETENCIAS -->
+<section id="competencias">
+  <div class="section-header">
+    <div class="section-label">Competencias</div>
+    <h2 class="section-title">EN EL<br>ESCENARIO</h2>
+    <p class="section-sub">Compito en Classic Physique y llevo a mis alumnos a hacer lo mismo. Nada enseña más que vivir el proceso.</p>
+  </div>
+
+  <div class="comp-grid">
+    <div class="comp-card">
+      <div class="comp-year">2026</div>
+      <div class="comp-title">PREP 2026 — EN CURSO</div>
+      <p class="comp-desc">Actualmente en preparación para la temporada 2026. Seguí el proceso en tiempo real desde mi Instagram.</p>
+      <div class="badge">🔴 En vivo</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-year">2025</div>
+      <div class="comp-title">OPEN CAPITAL 2025</div>
+      <p class="comp-desc">Competencia de Classic Physique Junior. Proceso documentado completo en Instagram, desde 9 semanas out hasta el escenario.</p>
+      <div class="badge">✅ Completada</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-year">+</div>
+      <div class="comp-title">PREPARO ATLETAS</div>
+      <p class="comp-desc">Tengo alumnos en preparación activa para competencias 2026. Si querés competir, puedo llevarte al escenario.</p>
+      <div class="badge">🏆 Alumnos</div>
+    </div>
+    <div class="comp-card" style="background: var(--gold-dim); border-color: rgba(201,168,76,0.3);">
+      <div class="comp-year" style="opacity:1;">?</div>
+      <div class="comp-title" style="color:var(--gold);">¿TU PRÓXIMA PREP?</div>
+      <p class="comp-desc">Si soñás con subir a un escenario, yo te armo el plan completo. Desde cero hasta el día de la competencia.</p>
+      <a href="https://www.instagram.com/justitofitt/" target="_blank" class="btn-primary" style="align-self:flex-start; margin-top:8px;">Empezar ahora</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="section-label">¿Listo para empezar?</div>
+  <h2 class="section-title">TRANSFORMÁ<br>TU CUERPO</h2>
+  <p class="section-sub">Mandame un mensaje por Instagram y arrancamos. Sin excusas, sin vueltas.</p>
+  <div class="cta-btns">
+    <a href="https://www.instagram.com/justitofitt/" target="_blank" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Escribime por Instagram
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">JUSTO HERITIER</div>
+  <div class="footer-copy">© 2026 · Coach Fitness &amp; Classic Physique</div>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/justitofitt/" target="_blank">@justitofitt</a>
+  </div>
+</footer>
+
+<!-- FLOATING INSTAGRAM BUTTON -->
+<a href="https://www.instagram.com/justitofitt/" target="_blank" class="float-ig" title="Seguir en Instagram">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+</a>
+
+</body>
+</html>
